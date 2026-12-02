@@ -11,8 +11,7 @@
   "tabs": {
     "home": "Home",
     "photos": "My Items",
-    "rewards": "My Rewards",
-    "explore": "Explore"
+    "rewards": "My Rewards"
   },
   "home": {
     "title": "Home",

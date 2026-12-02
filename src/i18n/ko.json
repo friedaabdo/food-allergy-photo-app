@@ -11,8 +11,7 @@
   "tabs": {
     "home": "홈",
     "photos": "내 항목",
-    "rewards": "내 리워드",
-    "explore": "둘러보기"
+    "rewards": "내 리워드"
   },
   "home": {
     "title": "홈",

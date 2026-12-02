@@ -11,8 +11,7 @@
   "tabs": {
     "home": "首页",
     "photos": "我的物品",
-    "rewards": "我的奖励",
-    "explore": "探索"
+    "rewards": "我的奖励"
   },
   "home": {
     "title": "首页",
