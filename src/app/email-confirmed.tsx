@@ -19,33 +19,44 @@ export default function EmailConfirmedScreen() {
   useEffect(() => {
     if (!url) return;
 
-    // Grab everything after the "#" and read it like a list of name=value pairs
-    const params = new URLSearchParams(url.split('#')[1] ?? '');
+    let isMounted = true;
 
-    const error = params.get('error_description');
-    if (error) {
-      setErrorMessage(error);
-      setStatus('error');
-      return;
-    }
+    (async () => {
+      const params = new URLSearchParams(url.split('#')[1] ?? '');
 
-    const access_token = params.get('access_token');
-    const refresh_token = params.get('refresh_token');
-    if (!access_token || !refresh_token) {
-      setErrorMessage(t('emailConfirmed.missingInfo'));
-      setStatus('error');
-      return;
-    }
-
-    // Sign the user in with the info from the link
-    supabase.auth.setSession({ access_token, refresh_token }).then(({ error }) => {
+      const error = params.get('error_description');
       if (error) {
-        setErrorMessage(error.message);
-        setStatus('error');
-      } else {
-        setStatus('success');
+        if (isMounted) {
+          setErrorMessage(error);
+          setStatus('error');
+        }
+        return;
       }
-    });
+
+      const access_token = params.get('access_token');
+      const refresh_token = params.get('refresh_token');
+      if (!access_token || !refresh_token) {
+        if (isMounted) {
+          setErrorMessage(t('emailConfirmed.missingInfo'));
+          setStatus('error');
+        }
+        return;
+      }
+
+      const { error: signInError } = await supabase.auth.setSession({ access_token, refresh_token });
+      if (isMounted) {
+        if (signInError) {
+          setErrorMessage(signInError.message);
+          setStatus('error');
+        } else {
+          setStatus('success');
+        }
+      }
+    })();
+
+    return () => {
+      isMounted = false;
+    };
   }, [url]);
 
   if (status === 'loading') {
